@@ -96,6 +96,17 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);fl
 .chat form{display:flex;gap:8px;padding:12px 14px 14px;background:#fff}
 .chat input{flex:1;border:1px solid #e1e1e5;border-radius:999px;padding:0 16px;font:16px Manrope,sans-serif;min-height:44px;background:#fff;color:#111}
 .send{width:44px;height:44px;border-radius:50%;border:0;background:var(--or);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1020px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.plan.hot{border:2px solid var(--or);box-shadow:0 24px 50px -30px rgba(255,90,0,.6)}
+.plan h3{font-size:28px}.plan .badge{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--or);border-radius:999px;padding:3px 10px}
+.price{display:flex;align-items:baseline;gap:6px;white-space:nowrap}.price b{font:400 44px Anton,Impact,sans-serif}.price span{color:var(--mut)}
+.setup{font-size:14px;color:var(--mut);margin:0}
+.plan ul{margin:4px 0 8px;padding:0;list-style:none;font-size:14px;display:grid;gap:6px}.plan li::before{content:"✓";color:var(--or);font-weight:700;margin-right:8px}
+.plan .acts{margin-top:auto;display:grid;gap:8px}.plan .btn{justify-content:center;width:100%}
+.pnote{margin:22px 0 0;font-size:14px;color:var(--mut)}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
@@ -122,7 +133,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="FlowGenius home"><span class="mk"><img src="assets/fg-mark.png" alt="" width="46" height="46"></span><span class="wm"><b data-wm>FlowGenius</b><small>SMART WORKFLOW SYSTEMS</small></span></a>
-  <div class="links"><a href="#services">Services</a><a href="#demo">Live demo</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#demo">Live demo</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
   <a class="btn or" href="#contact" data-book>Book a call</a>
 </div></nav>
 
@@ -145,6 +156,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="head"><div><span class="lab">What we build</span><h2 class="d" style="margin-top:12px">Four ways<br>we put <span class="o">AI</span> to work</h2></div>
   <p>Pick one service or combine them. Every build is designed around your customers, wired into the tools you already use, and handed over ready to run.</p></div>
   <div class="grid" id="svcs"></div>
+</div></section>
+
+<section class="band" id="pricing" style="background:var(--bg2)"><div class="wrap">
+  <div class="head"><div><span class="lab">Pricing</span><h2 class="d" style="margin-top:12px">Simple monthly <span class="o">plans</span></h2></div>
+  <p>One flat monthly price per service, plus a one-time setup fee to build and train it. No long contracts: cancel any time.</p></div>
+  <div class="plans" id="plans"></div>
+  <p class="pnote">Secure payments are handled by Stripe. Not sure what you need? <a href="#contact" data-audit>Get a free audit</a> first.</p>
 </div></section>
 
 <section class="band demo" id="demo"><div class="wrap">
@@ -224,6 +242,40 @@ const svcs = [
 ];
 document.getElementById('svcs').innerHTML = svcs.map(s => `<article class="svc"><figure data-slot="${s.slot}"><svg viewBox="0 0 120 104" aria-hidden="true">${icon[s.k]}</svg></figure><h3 class="d">${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
 
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---- pricing + Stripe Payment Links ----
+   Paste each Stripe Payment Link (https://buy.stripe.com/...) below.
+   While a link is empty, its button says "Get a quote" and opens the contact form. */
+const STRIPE_LINKS = {
+  website: { monthly: '', setup: '' },
+  voice:   { monthly: '', setup: '' },
+  chat:    { monthly: '', setup: '' },
+  apps:    { monthly: '', setup: '' }
+};
+// Placeholder prices: change these to your real ones. monthly: '' shows "Custom quote".
+const PLANS = [
+  { id:'website', t:'AI website', monthly:'99', setup:'500', l:['Custom AI-built website','Hosting, updates and SEO','Lead capture forms'] },
+  { id:'voice', t:'Voice AI agent', monthly:'299', setup:'750', hot:true, l:['Answers calls 24/7','Books into your calendar','Call summaries by email'] },
+  { id:'chat', t:'Chat widget', monthly:'79', setup:'300', l:['Trained on your business','Lead capture and handoff','Works on any website'] },
+  { id:'apps', t:'App development', monthly:'', setup:'', l:['Web and mobile apps','AI features and automations','Scoped and quoted per project'] }
+];
+const isStripe = u => /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(u || '');
+const pbtn = (url, label, cls) => isStripe(url)
+  ? `<a class="btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`
+  : '';
+document.getElementById('plans').innerHTML = PLANS.map(p => {
+  const L = STRIPE_LINKS[p.id] || {};
+  const price = p.monthly ? `<div class="price"><b>$${esc(p.monthly)}</b><span>/ month</span></div>` : `<div class="price"><b>Custom</b><span>quote</span></div>`;
+  const setup = p.setup ? `<p class="setup">+ $${esc(p.setup)} one-time setup</p>` : `<p class="setup">Priced per project</p>`;
+  const sub = pbtn(L.monthly, 'Subscribe', p.hot ? 'or' : '');
+  const fee = p.setup ? pbtn(L.setup, 'Pay setup fee', 'ghost') : '';
+  const acts = (sub || fee) ? sub + fee : `<a class="btn ${p.hot ? 'or' : ''}" href="#contact" data-quote="${esc(p.t)}">Get a quote</a>`;
+  return `<article class="plan${p.hot ? ' hot' : ''}">${p.hot ? '<span class="badge">Most popular</span>' : ''}<h3 class="d">${esc(p.t)}</h3>${price}${setup}<ul>${p.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="acts">${acts}</div></article>`;
+}).join('');
+const svcMap = { 'AI website':'AI website builder', 'Voice AI agent':'Voice AI agent', 'Chat widget':'Chat widget', 'App development':'Application development' };
+document.getElementById('plans').addEventListener('click', e => { const a = e.target.closest('[data-quote]'); if (a) document.getElementById('s').value = svcMap[a.dataset.quote] || 'Not sure yet'; });
+
 /* ---- chat demo ---- */
 const msgs = document.getElementById('msgs'), chips = document.getElementById('chips');
 const A = [
@@ -232,7 +284,6 @@ const A = [
   { q:'How long does a website take?', k:/website|site|long|time|fast/i, a:'Most AI websites go live in one to two weeks, including copy, design and lead capture.' },
   { q:'Can I book a call?', k:/book|meet|price|cost|talk|contact/i, a:'Of course. Scroll down to the contact section or tap "Book a call" at the top, and we will find a time that suits you.' }
 ];
-const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const add = (t, who) => { const d = document.createElement('div'); d.className = 'm ' + who; d.textContent = t; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; };
 const reply = t => {
   const ty = document.createElement('div'); ty.className = 'm b typing'; ty.innerHTML = '<i></i><i></i><i></i>'; msgs.appendChild(ty); msgs.scrollTop = msgs.scrollHeight;
