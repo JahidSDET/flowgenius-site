@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowGenius — AI agency</title>
+<meta name="claude:search" content="One-page website for FlowGenius, an AI agency offering an AI website builder, voice AI agents, a chat widget and application development. Animated orange and white FG monogram logo. White page with a robotic hand holding a frosted glass card, heavy condensed black and orange type, service cards, a live chat widget demo and a contact form with a Book a call button. Agency landing page.">
+<meta name="description" content="FlowGenius builds AI websites, voice AI agents, chat widgets and custom applications for growing businesses.">
+<link rel="icon" type="image/png" href="assets/fg-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, technical, warm; short punchy lines like the reference poster.
+   IDEA: a frosted glass spec card held up by a robotic hand: the agency's work, presented by its machines.
+   PICTURE: robot hand photo holding a glass card that lists the four services; service cards use drawn icons (data-slot marks swaps).
+   COLOUR and TYPE: white ground, ink #111, orange #ff5a00; Anton condensed caps for display, Manrope for text.
+   LAYOUT: nav, hero poster, 4 service cards, live chat demo, how we work, contact + book a call, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e10);--bg2:light-dark(#f4f4f5,#17171a);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5b5b62,#a3a3ab);--line:light-dark(#e4e4e7,#2a2a2f);--or:#ff5a00;--or2:#ff7a2e;--glass:light-dark(rgba(255,255,255,.55),rgba(30,30,34,.55))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.d{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;margin:0;text-wrap:balance}
+.o{color:var(--or)}
+.lab{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:500}
+.rule{display:block;width:56px;height:4px;background:var(--or);border-radius:2px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn.or{background:var(--or);border-color:var(--or);color:#fff}.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
+/* animated logo: mark spins in, wordmark rises letter by letter, a light sweep runs across the mark every few seconds */
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1}
+.mk{position:relative;width:46px;height:46px;border-radius:12px;overflow:hidden;background:#101010;flex:none;box-shadow:0 6px 18px -6px rgba(255,90,0,.55);animation:mkin .9s cubic-bezier(.2,1.4,.4,1) both}
+.mk img{width:100%;height:100%;display:block;transition:transform .4s}
+.mk::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-100%);animation:shine 5s 1.2s ease-in-out infinite}
+.logo:hover .mk img{transform:rotate(-8deg) scale(1.08)}
+.wm{display:flex;flex-direction:column;gap:5px}
+.wm b{font:800 22px Montserrat,Manrope,sans-serif;letter-spacing:-.02em;display:flex;overflow:hidden}
+.wm b span{display:inline-block;animation:up .6s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(.35s + var(--i)*.04s)}
+.wm b span.g{color:var(--or)}
+.wm small{font:500 8.5px Montserrat,sans-serif;letter-spacing:.24em;color:var(--mut);animation:fade .8s 1s both}
+@keyframes mkin{from{transform:scale(.4) rotate(-120deg);opacity:0}}
+@keyframes shine{0%{transform:translateX(-100%)}30%,100%{transform:translateX(100%)}}
+@keyframes up{from{transform:translateY(110%);opacity:0}}
+@keyframes fade{from{opacity:0;letter-spacing:.5em}}
+.logo.lg .mk{width:64px;height:64px;border-radius:16px}.logo.lg .wm b{font-size:30px}.logo.lg .wm small{font-size:10px}
+@media(prefers-reduced-motion:reduce){.mk,.mk::after,.wm b span,.wm small{animation:none}}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}.links a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}.links a:hover{color:var(--ink)}
+@media(max-width:760px){.links{display:none}nav .btn{margin-left:auto}}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(52px,7.4vw,104px)}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:30em;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.tags{display:flex;flex-wrap:wrap;gap:0;margin-top:34px}.tags span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:2px 14px;border-left:1px solid var(--line)}.tags span:first-child{padding-left:0;border:0}
+.vis{position:relative;margin:0;width:100%;max-width:520px;aspect-ratio:3/4;justify-self:center;container-type:inline-size;animation:float 6s ease-in-out infinite}
+.vis img{width:100%;height:100%;object-fit:contain;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 84%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+@keyframes float{50%{transform:translateY(-1%)}}
+@media(prefers-reduced-motion:reduce){.vis{animation:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.vis{max-width:440px}}
+/* services */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head h2{font-size:clamp(40px,5vw,64px)}.head p{max-width:28em;color:var(--mut);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.svc{position:relative;border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.svc:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px 50px -28px rgba(255,90,0,.45)}
+.svc figure{margin:0;aspect-ratio:4/3;border-radius:14px;background:radial-gradient(circle at 70% 30%,#fff,#eceef1);overflow:hidden;display:grid;place-items:center}
+.svc figure svg{width:78%;height:78%}
+.svc h3{font-size:30px}.svc p{margin:0;color:var(--mut);font-size:15px}
+.svc ul{margin:auto 0 0;padding:0;list-style:none;font-size:14px;display:grid;gap:4px}.svc li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-right:10px;vertical-align:middle}
+/* demo */
+.demo{background:#111;color:#f4f4f4}
+.demo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.demo h2{font-size:clamp(40px,5vw,64px)}.demo p{color:#b4b4bb;max-width:30em}
+.demo .lab{color:#8d8d95}
+@media(max-width:860px){.demo .wrap{grid-template-columns:minmax(0,1fr)}}
+.chat{background:#fff;color:#111;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(255,90,0,.5);display:flex;flex-direction:column;height:520px;max-width:440px;width:100%;justify-self:center}
+.chat header{display:flex;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(120deg,var(--or),var(--or2));color:#fff}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.chat header b{display:block;font-size:15px}.chat header small{font-size:12px;opacity:.9}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:#f6f6f7}
+.m{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;animation:pop .25s ease-out}
+.m.b{background:#fff;border:1px solid #e7e7ea;border-bottom-left-radius:4px}
+.m.u{align-self:flex-end;background:#111;color:#fff;border-bottom-right-radius:4px}
+.typing{display:flex;gap:4px;padding:14px}.typing i{width:7px;height:7px;border-radius:50%;background:#bbb;animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.3}}@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px 0;background:#fff;border-top:1px solid #eee}
+.chip{border:1px solid #e1e1e5;background:#fff;border-radius:999px;padding:8px 12px;font:500 13px Manrope,sans-serif;cursor:pointer;min-height:36px;color:#111}.chip:hover{border-color:var(--or);color:var(--or)}
+.chat form{display:flex;gap:8px;padding:12px 14px 14px;background:#fff}
+.chat input{flex:1;border:1px solid #e1e1e5;border-radius:999px;padding:0 16px;font:16px Manrope,sans-serif;min-height:44px;background:#fff;color:#111}
+.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--or);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border-top:2px solid var(--ink);padding-top:18px}.step h3{font-size:28px;margin-bottom:8px}.step p{margin:0;color:var(--mut)}
+.step .d.o{font-size:18px;margin-bottom:6px}
+/* contact */
+.contact{background:var(--bg2)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact h2{font-size:clamp(44px,6vw,80px)}
+.info{display:grid;gap:14px;margin-top:28px}.info div{display:flex;flex-direction:column}.info b{font-size:17px}
+form.f{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){form.f{grid-template-columns:minmax(0,1fr)}}
+.fld{display:flex;flex-direction:column;gap:6px}.fld.w{grid-column:1/-1}
+.fld label{font-size:14px;font-weight:700}
+.fld input,.fld select,.fld textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.fld textarea{min-height:130px;resize:vertical}
+.err{color:#d12d00;font-size:13px;min-height:1em}
+.ok{grid-column:1/-1;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--or) 12%,var(--bg));border:1px solid var(--or);font-weight:500}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="FlowGenius home"><span class="mk"><img src="assets/fg-mark.png" alt="" width="46" height="46"></span><span class="wm"><b data-wm>FlowGenius</b><small>SMART WORKFLOW SYSTEMS</small></span></a>
+  <div class="links"><a href="#services">Services</a><a href="#demo">Live demo</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+  <a class="btn or" href="#contact" data-book>Book a call</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <!-- NICHE: change the target niche in the label and lead below -->
+    <span class="lab">For <span data-niche>small &amp; local service businesses</span></span>
+    <h1 class="d" style="margin-top:18px">Stop losing<br>customers to<br><span class="o">missed calls.</span></h1>
+    <p class="lead">Slow replies, missed calls and an outdated website quietly cost <span data-niche>small and local service businesses</span> new customers every week. FlowGenius fixes that with an AI-built website, a voice agent that answers every call, a chat widget that captures leads around the clock, and custom apps that take the busywork off your plate.</p>
+    <div class="cta"><a class="btn or" href="#contact" data-audit>Get Free Audit</a><a class="btn ghost" href="#demo">Try the chat demo</a></div>
+    <div class="tags"><span>Websites</span><span>Voice AI</span><span>Chat</span><span>Apps</span></div>
+  </div>
+  <!-- IMAGE SLOT hero-hand: user-supplied robot hand image (FlowGenius logo and name added in place of the original branding) -->
+  <figure class="vis" data-slot="hero-hand">
+    <img src="assets/hero-hand.webp" width="768" height="1024" alt="A white robotic hand holding a glass card listing AI website builder, voice AI agents, chat widget and application development">
+  </figure>
+</div></header>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="head"><div><span class="lab">What we build</span><h2 class="d" style="margin-top:12px">Four ways<br>we put <span class="o">AI</span> to work</h2></div>
+  <p>Pick one service or combine them. Every build is designed around your customers, wired into the tools you already use, and handed over ready to run.</p></div>
+  <div class="grid" id="svcs"></div>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <div>
+    <span class="lab">Live demo</span>
+    <h2 class="d" style="margin:12px 0 18px">Meet your<br><span class="o">24/7</span> front desk</h2>
+    <p>This is the kind of chat widget we install on client sites. Tap a question or type your own. Ours runs on a script for the demo; yours is trained on your services, prices and FAQs, and hands hot leads to your team.</p>
+    <div class="cta" style="margin-top:26px"><a class="btn or" href="#contact" data-book>Get one for your site</a></div>
+  </div>
+  <div class="chat" aria-label="Chat widget demo">
+    <header><div class="av"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff5a00" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></div><div><b>Flo · FlowGenius assistant</b><small>Online now · replies instantly</small></div></header>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form id="cf"><input id="ci" placeholder="Ask about our services…" aria-label="Your message" autocomplete="off"><button class="send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  </div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <div class="head"><div><span class="lab">How we work</span><h2 class="d" style="margin-top:12px">From call to <span class="o">live</span><br>in weeks, not months</h2></div></div>
+  <div class="steps">
+    <div class="step"><div class="d o">Step one</div><h3 class="d">Discovery call</h3><p>A 30-minute call to map where time and leads are slipping away, and which AI build pays back first.</p></div>
+    <div class="step"><div class="d o">Step two</div><h3 class="d">Build and train</h3><p>We design, build and train your site, agent or app on your real content, with a preview you can test.</p></div>
+    <div class="step"><div class="d o">Step three</div><h3 class="d">Launch and improve</h3><p>We go live, connect your calendar and CRM, then tune the results from real conversations.</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <span class="lab">Let's talk</span>
+    <h2 class="d" style="margin:12px 0 18px">Ready to<br><span class="o">automate?</span></h2>
+    <p style="color:var(--mut);max-width:28em">Tell us about your business and what you want AI to take off your plate. We reply within one business day, or book a call straight away.</p>
+    <div class="cta" style="margin-top:22px"><a class="btn" href="#contact" data-book id="bookBig">Book a free call</a></div>
+    <div class="info">
+      <div><span class="lab">Email</span><b id="em">hello@flowgenius.tech</b></div>
+      <div><span class="lab">Website</span><b>flowgenius.tech</b></div>
+    </div>
+  </div>
+  <form class="f" id="lf" novalidate>
+    <div class="fld"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required><span class="err"></span></div>
+    <div class="fld"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
+    <div class="fld"><label for="co">Company</label><input id="co" name="company" autocomplete="organization"><span class="err"></span></div>
+    <div class="fld"><label for="s">Service</label><select id="s" name="service"><option>Free audit</option><option>AI website builder</option><option>Voice AI agent</option><option>Chat widget</option><option>Application development</option><option>Not sure yet</option></select><span class="err"></span></div>
+    <div class="fld w"><label for="msg">How can we help?</label><textarea id="msg" name="message" required></textarea><span class="err"></span></div>
+    <div class="fld w"><button class="btn or" type="submit" style="justify-self:start">Send message</button></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap" style="align-items:center"><a class="logo lg" href="#top" aria-label="FlowGenius home"><span class="mk"><img src="assets/fg-mark.png" alt="" width="46" height="46"></span><span class="wm"><b data-wm>FlowGenius</b><small>SMART WORKFLOW SYSTEMS</small></span></a><span>© <span id="yr"></span> FlowGenius · AI websites, voice agents, chat and apps · flowgenius.tech</span></div></footer>
+
+<script>
+{
+/* ---- settings: fill these in to go live ---- */
+const FORM_ENDPOINT = '';   // e.g. an n8n webhook URL that receives JSON
+const BOOK_URL = '';        // e.g. Calendly / Cal.com link
+
+document.querySelectorAll('[data-wm]').forEach(b => { b.innerHTML = [...'FlowGenius'].map((c, i) => `<span class="${i > 3 ? 'g' : ''}" style="--i:${i}">${c}</span>`).join(''); });
+// footer copy of the logo animates when scrolled into view
+const fl = document.querySelector('footer .logo');
+if ('IntersectionObserver' in window && fl) { fl.style.visibility = 'hidden'; const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { fl.style.visibility = ''; fl.querySelectorAll('.mk,.wm b span,.wm small').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }); io.disconnect(); } }); io.observe(fl); }
+document.getElementById('yr').textContent = new Date().getFullYear();
+if (BOOK_URL) document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOK_URL; a.target = '_blank'; a.rel = 'noopener'; });
+
+document.querySelectorAll('[data-audit]').forEach(a => a.addEventListener('click', () => { document.getElementById('s').value = 'Free audit'; }));
+
+/* ---- services ---- */
+const icon = {
+  web: `<rect x="10" y="18" width="100" height="70" rx="8" fill="#fff" stroke="#111" stroke-width="3"/><path d="M10 32h100" stroke="#111" stroke-width="3"/><circle cx="20" cy="25" r="2.5" fill="#ff5a00"/><circle cx="28" cy="25" r="2.5" fill="#111"/><rect x="20" y="42" width="44" height="8" rx="2" fill="#111"/><rect x="20" y="56" width="30" height="8" rx="2" fill="#ff5a00"/><rect x="72" y="42" width="28" height="34" rx="4" fill="#ffe2d1"/><path d="M80 66l6-10 6 10" stroke="#ff5a00" stroke-width="3" fill="none"/>`,
+  voice: `<rect x="44" y="12" width="32" height="54" rx="16" fill="#fff" stroke="#111" stroke-width="3"/><path d="M32 52a28 28 0 0056 0M60 80v12M46 96h28" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>${[0,1,2,3].map(i=>`<rect x="${8+i*7}" y="${42-i*4}" width="4" height="${12+i*8}" rx="2" fill="#ff5a00" opacity="${.4+i*.2}"/><rect x="${108-i*7}" y="${42-i*4}" width="4" height="${12+i*8}" rx="2" fill="#ff5a00" opacity="${.4+i*.2}"/>`).join('')}`,
+  chat: `<path d="M14 20h64a10 10 0 0110 10v30a10 10 0 01-10 10H40l-16 14V70H14A10 10 0 014 60V30a10 10 0 0110-10z" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="30" cy="45" r="4" fill="#111"/><circle cx="46" cy="45" r="4" fill="#111"/><circle cx="62" cy="45" r="4" fill="#ff5a00"/><path d="M62 52h44a10 10 0 0110 10v18a10 10 0 01-10 10h-4v10l-12-10H62a10 10 0 01-10-10" fill="#ff5a00"/>`,
+  app: `<rect x="34" y="6" width="52" height="92" rx="10" fill="#fff" stroke="#111" stroke-width="3"/><rect x="42" y="20" width="36" height="20" rx="4" fill="#ffe2d1"/><rect x="42" y="46" width="16" height="16" rx="4" fill="#ff5a00"/><rect x="62" y="46" width="16" height="16" rx="4" fill="#111"/><rect x="42" y="66" width="36" height="6" rx="3" fill="#d4d4d8"/><rect x="42" y="76" width="24" height="6" rx="3" fill="#d4d4d8"/><path d="M4 50l14-10v20zM116 50l-14-10v20z" fill="#ff5a00"/>`
+};
+const svcs = [
+  { k:'web', slot:'service-website', t:'AI website builder', d:'Fast, beautiful sites generated and tuned with AI, written for your customers and built to turn visits into bookings.', l:['Copy, design and SEO in days','Built-in lead capture','Easy edits after launch'] },
+  { k:'voice', slot:'service-voice', t:'Voice AI agents', d:'A natural-sounding phone agent that answers every call, qualifies callers and books appointments, day or night.', l:['Answers calls 24/7','Books into your calendar','Call summaries to your inbox'] },
+  { k:'chat', slot:'service-chat', t:'Chat widget', d:'A smart chat assistant on your site, trained on your business, that answers questions and captures leads.', l:['Trained on your FAQs and prices','Hands off to a human','Works on any website'] },
+  { k:'app', slot:'service-apps', t:'Application development', d:'Custom web and mobile apps with AI built in, from internal tools and dashboards to customer portals.', l:['Web and mobile','Automations and integrations','Built to scale with you'] }
+];
+document.getElementById('svcs').innerHTML = svcs.map(s => `<article class="svc"><figure data-slot="${s.slot}"><svg viewBox="0 0 120 104" aria-hidden="true">${icon[s.k]}</svg></figure><h3 class="d">${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+/* ---- chat demo ---- */
+const msgs = document.getElementById('msgs'), chips = document.getElementById('chips');
+const A = [
+  { q:'What do you offer?', k:/offer|service|do you|what/i, a:'We build four things: AI websites, voice AI agents that answer your phone, chat widgets like me, and custom applications. Want details on one?' },
+  { q:'How does the voice agent work?', k:/voice|phone|call/i, a:'It answers your business line with a natural voice, answers questions, qualifies the caller and books them straight into your calendar. You get a summary of every call.' },
+  { q:'How long does a website take?', k:/website|site|long|time|fast/i, a:'Most AI websites go live in one to two weeks, including copy, design and lead capture.' },
+  { q:'Can I book a call?', k:/book|meet|price|cost|talk|contact/i, a:'Of course. Scroll down to the contact section or tap "Book a call" at the top, and we will find a time that suits you.' }
+];
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const add = (t, who) => { const d = document.createElement('div'); d.className = 'm ' + who; d.textContent = t; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; };
+const reply = t => {
+  const ty = document.createElement('div'); ty.className = 'm b typing'; ty.innerHTML = '<i></i><i></i><i></i>'; msgs.appendChild(ty); msgs.scrollTop = msgs.scrollHeight;
+  const hit = A.find(x => x.k.test(t));
+  setTimeout(() => { ty.remove(); add(hit ? hit.a : 'Good question. A real FlowGenius widget would answer that from your own content. For now, leave your details in the contact form and our team will reply within a day.', 'b'); }, 900);
+};
+const ask = t => { if (!t.trim()) return; add(t, 'u'); reply(t); };
+chips.innerHTML = A.map((x, i) => `<button class="chip" type="button" data-i="${i}">${esc(x.q)}</button>`).join('');
+chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) ask(A[b.dataset.i].q); });
+document.getElementById('cf').addEventListener('submit', e => { e.preventDefault(); const i = document.getElementById('ci'); ask(i.value); i.value = ''; });
+add('Hi! I am Flo, the FlowGenius assistant. Ask me anything about AI websites, voice agents, chat or apps.', 'b');
+
+/* ---- contact form ---- */
+const f = document.getElementById('lf');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  let ok = true;
+  f.querySelectorAll('[required]').forEach(el => {
+    const er = el.parentElement.querySelector('.err');
+    const bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));
+    er.textContent = bad ? (el.type === 'email' && el.value ? 'Please enter a valid email.' : 'Please fill this in.') : '';
+    if (bad) ok = false;
+  });
+  if (!ok) return;
+  const data = Object.fromEntries(new FormData(f)); data.page = location.href; data.sent_at = new Date().toString();
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+  let msg;
+  try {
+    if (!FORM_ENDPOINT) throw new Error('nf');
+    const r = await fetch(FORM_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
+    if (!r.ok) throw new Error('bad');
+    msg = 'Thanks, ' + data.name + '! Your message is in. We will reply within one business day.';
+    f.reset();
+  } catch (err) {
+    msg = err.message === 'nf' ? 'Thanks! This preview is not connected yet, so nothing was sent. Please email ' + document.getElementById('em').textContent + '.' : 'Sorry, that did not go through. Please email ' + document.getElementById('em').textContent + '.';
+  }
+  btn.disabled = false; btn.textContent = 'Send message';
+  let o = f.querySelector('.ok'); if (!o) { o = document.createElement('div'); o.className = 'ok'; o.setAttribute('role','status'); f.appendChild(o); }
+  o.textContent = msg;
+});
+}
+</script>
+</body>
+</html>
