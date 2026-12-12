@@ -165,6 +165,12 @@ a.work:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px
 .tags2{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
 .tags2 span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut)}
 .tags2 span:first-child{color:var(--ink);background:var(--bg2)}
+.live-frame{position:absolute;inset:0;background:#ececef;display:flex;flex-direction:column}
+.live-frame .bar{height:22px;flex:none;display:flex;align-items:center;gap:5px;padding:0 10px;background:#ececef;border-bottom:1px solid #e0e0e4}
+.live-frame .bar i{width:7px;height:7px;border-radius:50%;background:#ff5f57}.live-frame .bar i:nth-child(2){background:#febc2e}.live-frame .bar i:nth-child(3){background:#28c840}
+.live-frame .bar span{margin-left:8px;font-size:10px;color:#777;background:#fff;border-radius:6px;padding:1px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.live-frame .vp{position:relative;flex:1;overflow:hidden;background:#fff}
+.live-frame iframe{position:absolute;top:0;left:0;width:1280px;height:1400px;border:0;transform-origin:0 0;pointer-events:none}
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
 .cta-band{background:#111;color:#f4f4f4;border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .cta-band h2{font-size:clamp(34px,4.5vw,56px)}.cta-band p{color:#b4b4bb;margin:10px 0 0;max-width:30em}
@@ -204,9 +210,9 @@ a.work:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px
 
 <script>
 {
-/* Add a finished site by filling in url (and optionally img: 'assets/work/<file>.webp', a 4:3 screenshot). */
+/* Add a finished site by filling in url. frame:true shows its live homepage in the card; or set img: 'assets/work/<file>.webp' (4:3 screenshot). */
 const WORKS = [
-  { niche:'Real estate', name:'Alomgir Realtor', type:'Realtor', style:'Editorial', start:true, d:'Listings, home valuation requests and a booking flow for a local realtor.', url:'https://alomgir-realtor.flowgenius.tech/', c1:'#1f3a5f', c2:'#ff5a00', icon:'house' },
+  { niche:'Real estate', name:'Alomgir Realtor', type:'Realtor', style:'Editorial', start:true, frame:true, d:'Listings, home valuation requests and a booking flow for a local realtor.', url:'https://alomgir-realtor.flowgenius.tech/', c1:'#1f3a5f', c2:'#ff5a00', icon:'house' },
   { niche:'Food & drink', name:'Restaurant & cafe', type:'Restaurant', style:'Warm & rustic', d:'Menu, table reservations, online ordering and reviews.', url:'', c1:'#7c2d12', c2:'#fdba74', icon:'fork' },
   { niche:'Local services', name:'HVAC & plumbing', type:'Plumber', style:'Bold & direct', d:'Emergency call button, service areas, quote requests and a voice agent for after-hours calls.', url:'', c1:'#1e40af', c2:'#93c5fd', icon:'wrench' },
   { niche:'Wellness', name:'Med spa & wellness', type:'Med spa', style:'Soft & airy', d:'Treatment menu, before-and-after gallery and online appointments.', url:'', c1:'#9d174d', c2:'#f9a8d4', icon:'spark' },
@@ -243,7 +249,9 @@ const mock = w => `<svg viewBox="0 0 400 300" aria-hidden="true">
   ${[0,1,2].map(i => `<rect x="${44+i*108}" y="200" width="96" height="60" rx="8" fill="#f4f4f5"/><rect x="${54+i*108}" y="212" width="40" height="6" rx="3" fill="${w.c1}"/><rect x="${54+i*108}" y="226" width="70" height="5" rx="2.5" fill="#d4d4d8"/><rect x="${54+i*108}" y="236" width="56" height="5" rx="2.5" fill="#d4d4d8"/>`).join('')}
 </svg>`;
 const pad = n => String(n).padStart(2, '0');
-const shotOf = w => w.img ? `<img src="${esc(w.img)}" alt="" style="width:100%;height:100%;object-fit:cover">` : mock(w);
+const shotOf = w => w.img ? `<img src="${esc(w.img)}" alt="" style="width:100%;height:100%;object-fit:cover">`
+  : (w.url && w.frame) ? `<div class="live-frame"><div class="bar"><i></i><i></i><i></i><span>${esc(w.url.replace(/^https?:\/\//, ''))}</span></div><div class="vp"><iframe src="${esc(w.url)}" loading="lazy" tabindex="-1" aria-hidden="true" title="${esc(w.name)} homepage preview" sandbox="allow-scripts allow-same-origin"></iframe></div></div>`
+  : mock(w);
 const card = (w, i) => {
   const live = !!w.url;
   const inner = `<figure class="shot">${shotOf(w)}<span class="st${live ? ' live' : ''}">${live ? 'Live site' : 'Coming soon'}</span></figure>
@@ -269,6 +277,10 @@ const apply = () => {
 };
 chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; niche = b.dataset.n; chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); apply(); });
 sel.addEventListener('change', apply);
+// scale live homepage previews to fit their card window
+const fit = vp => { const f = vp.querySelector('iframe'); if (f && vp.clientWidth) f.style.transform = `scale(${vp.clientWidth / 1280})`; };
+const fro = new ResizeObserver(es => es.forEach(e => fit(e.target)));
+document.querySelectorAll('.live-frame .vp').forEach(vp => { fit(vp); fro.observe(vp); });
 apply();
 document.querySelectorAll('[data-wm]').forEach(b => { b.innerHTML = [...'FlowGenius'].map((c, i) => `<span class="${i > 3 ? 'g' : ''}" style="--i:${i}">${c}</span>`).join(''); });
 // footer copy of the logo animates when scrolled into view
