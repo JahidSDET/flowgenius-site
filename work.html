@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our work — FlowGenius</title>
 <meta name="claude:search" content="Portfolio page for the FlowGenius AI agency showing sample websites for eight business niches, starting with a live real estate site. Cards with browser-style previews, a niche filter and coming-soon placeholders, in the same white, black and orange style as the main site. Agency portfolio, case studies, website showcase.">
-<meta name="description" content="Sample websites FlowGenius has built for real estate, dental, restaurants, home services and more.">
+<meta name="description" content="Sample websites FlowGenius builds for real estate, restaurants, local services, wellness, law, mortgage, online stores and startups.">
 <link rel="icon" type="image/png" href="assets/fg-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,13 +178,13 @@ a.work:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px
 /* Add a finished site by filling in url (and optionally img: 'assets/work/<file>.webp', a 4:3 screenshot). */
 const WORKS = [
   { niche:'Real estate', name:'Alomgir Realtor', d:'Listings, home valuation requests and a booking flow for a local realtor.', url:'https://alomgir-realtor.flowgenius.tech/', c1:'#1f3a5f', c2:'#ff5a00', icon:'house' },
-  { niche:'Dental clinic', name:'Dental practice', d:'New-patient booking, treatments, insurance info and a 24/7 chat front desk.', url:'', c1:'#0f766e', c2:'#99f6e4', icon:'tooth' },
-  { niche:'Restaurant', name:'Restaurant & cafe', d:'Menu, table reservations, online ordering and reviews.', url:'', c1:'#7c2d12', c2:'#fdba74', icon:'fork' },
-  { niche:'HVAC & plumbing', name:'Home services', d:'Emergency call button, service areas, quote requests and a voice agent for after-hours calls.', url:'', c1:'#1e40af', c2:'#93c5fd', icon:'wrench' },
-  { niche:'Law firm', name:'Law office', d:'Practice areas, free case evaluation form and consultation booking.', url:'', c1:'#292524', c2:'#d6b98c', icon:'scale' },
-  { niche:'Med spa & salon', name:'Beauty studio', d:'Treatment menu, before-and-after gallery and online appointments.', url:'', c1:'#9d174d', c2:'#f9a8d4', icon:'spark' },
-  { niche:'Fitness & gym', name:'Fitness studio', d:'Class schedule, membership plans and free-trial sign-ups.', url:'', c1:'#111827', c2:'#a3e635', icon:'dumbbell' },
-  { niche:'Auto repair', name:'Auto shop', d:'Services and pricing, service booking and instant quotes by chat.', url:'', c1:'#3f3f46', c2:'#fbbf24', icon:'car' }
+  { niche:'Food & drink', name:'Restaurant & cafe', d:'Menu, table reservations, online ordering and reviews.', url:'', c1:'#7c2d12', c2:'#fdba74', icon:'fork' },
+  { niche:'Local services', name:'HVAC & plumbing', d:'Emergency call button, service areas, quote requests and a voice agent for after-hours calls.', url:'', c1:'#1e40af', c2:'#93c5fd', icon:'wrench' },
+  { niche:'Wellness', name:'Med spa & wellness', d:'Treatment menu, before-and-after gallery and online appointments.', url:'', c1:'#9d174d', c2:'#f9a8d4', icon:'spark' },
+  { niche:'Professional', name:'Law firm', d:'Practice areas, free case evaluation form and consultation booking.', url:'', c1:'#292524', c2:'#d6b98c', icon:'scale' },
+  { niche:'Mortgage & loans', name:'Mortgage broker', d:'Rate calculator, pre-approval form and a chat assistant that answers loan questions.', url:'', c1:'#14532d', c2:'#86efac', icon:'coin' },
+  { niche:'Shops & brands', name:'Online store', d:'Product catalog, checkout and a shopping assistant that recommends products.', url:'', c1:'#4c1d95', c2:'#c4b5fd', icon:'bag' },
+  { niche:'Startups & tech', name:'SaaS startup', d:'Product tour, pricing plans, waitlist and demo booking.', url:'', c1:'#111827', c2:'#a3e635', icon:'rocket' }
 ];
 const ICON = {
   house:'<path d="M0 22 30 -2 60 22v32H38V36H22v18H0z" fill="#fff"/>',
@@ -194,6 +194,9 @@ const ICON = {
   scale:'<path d="M28 0h4v6l20 4-10 22a10 10 0 0 0 20 0L52 12h2v-4L32 4zM8 12h2l-10 20a10 10 0 0 0 20 0L10 12M20 50h20v4H20zM28 6h4v44h-4z" fill="#fff"/>',
   spark:'<path d="M30 0l6 20 20 6-20 6-6 22-6-22L4 26l20-6zM50 38l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/>',
   dumbbell:'<path d="M0 20h6v-6h8v26H6v-6H0zM60 20h-6v-6h-8v26h8v-6h6zM14 24h32v6H14z" fill="#fff"/>',
+  coin:'<circle cx="30" cy="27" r="27" fill="#fff"/><path d="M34 12h-6v4c-5 1-8 4-8 8 0 9 14 6 14 11 0 2-2 3-5 3s-6-2-7-3l-3 5c2 2 5 3 9 4v4h6v-4c5-1 8-4 8-9 0-9-14-6-14-11 0-2 2-3 4-3 3 0 5 1 6 2l3-5c-2-1-4-2-7-3z" fill="#14532d"/>',
+  bag:'<path d="M4 16h52l-4 40H8zM18 16a12 12 0 0 1 24 0h-5a7 7 0 0 0-14 0z" fill="#fff"/>',
+  rocket:'<path d="M44 0C30 2 18 14 14 28l-10 2-4 10 12-2 10 10-2 12 10-4 2-10C46 42 58 30 60 16 60 6 54 0 44 0zm-2 12a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" fill="#fff"/>',
   car:'<path d="M8 22 16 6h28l8 16h4a4 4 0 0 1 4 4v14h-6a8 8 0 0 1-16 0H22a8 8 0 0 1-16 0H0V26a4 4 0 0 1 4-4zm12-10-5 10h30l-5-10z" fill="#fff"/>'
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
