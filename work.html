@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our work — FlowGenius</title>
-<meta name="claude:search" content="Portfolio page for the FlowGenius AI agency showing sample websites for eight business niches, starting with a live real estate site. Cards with browser-style previews, a niche filter and coming-soon placeholders, in the same white, black and orange style as the main site. Agency portfolio, case studies, website showcase.">
+<meta name="claude:search" content="Portfolio page for the FlowGenius AI agency showing sample websites for eight business niches, starting with a live real estate site. A featured row, niche filter chips with a live count, and numbered cards with category and style tags; coming-soon placeholders, in the same white, black and orange style as the main site. Agency portfolio, case studies, website showcase.">
 <meta name="description" content="Sample websites FlowGenius builds for real estate, restaurants, local services, wellness, law, mortgage, online stores and startups.">
 <link rel="icon" type="image/png" href="assets/fg-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,6 +145,27 @@ a.work:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px
 .wb h3{font-size:26px}.wb p{margin:0;font-size:15px;color:var(--mut)}
 .wb .go{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px}
 .work.soon .go{color:var(--mut);font-weight:500}
+.count{font-size:14px;color:var(--mut);margin-left:auto;white-space:nowrap}
+.fbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 14px}
+.chips2{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:26px}
+.chips2 button{flex:none;scroll-snap-align:start;font:500 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer;white-space:nowrap}
+.chips2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips2 button:focus-visible,.fbar select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.fbar select{font:500 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px}
+@media(min-width:900px){.sticky{position:sticky;top:70px;z-index:5;background:var(--bg);padding-top:10px}}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.feat{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.feat a{flex:0 0 240px;scroll-snap-align:start}}
+.fi{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.fi .shot{border-radius:16px;border:1px solid var(--line)}
+.fi b{font-size:16px}.fi span{font-size:14px;color:var(--mut);margin-top:-6px}
+.num{font:400 15px Anton,Impact,sans-serif;color:var(--mut);letter-spacing:.04em}
+.top2{display:flex;align-items:center;gap:8px}
+.badge2{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--or);color:#fff}
+.type{font-size:14px;color:var(--mut);margin-top:-4px}
+.tags2{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.tags2 span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut)}
+.tags2 span:first-child{color:var(--ink);background:var(--bg2)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
 .cta-band{background:#111;color:#f4f4f4;border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .cta-band h2{font-size:clamp(34px,4.5vw,56px)}.cta-band p{color:#b4b4bb;margin:10px 0 0;max-width:30em}
 </style>
@@ -157,13 +178,21 @@ a.work:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px
 </div></nav>
 
 <header class="band whero"><div class="wrap">
-  <span class="lab">Our work</span>
-  <h1 class="d" style="margin-top:14px">Websites built<br>for <span class="o">your industry</span></h1>
-  <p>A growing collection of AI-powered websites, one for each industry we serve. Open a live site to see the design, the lead capture and the chat in action. New niches are being added.</p>
-  <div class="filters" id="flt" role="group" aria-label="Filter by status"></div>
+  <span class="lab">The FlowGenius website library</span>
+  <h1 class="d" style="margin-top:14px"><span id="hcount">8</span> websites,<br><span class="o">one for every niche</span></h1>
+  <p>A library of AI-powered sites we build for local businesses. Pick your industry, open the live example, then let us build one with your details, chat and booking included. <a href="index.html#contact" data-audit style="color:var(--or);font-weight:700">First time? Get a free audit →</a></p>
+  <h2 class="lab" style="margin:40px 0 0">Start with one of these</h2>
+  <div class="feat" id="feat"></div>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap">
+  <div class="sticky">
+    <div class="fbar">
+      <select id="sel" aria-label="Status"><option value="all">Any status</option><option value="live">Live sites</option><option value="soon">Coming soon</option></select>
+      <span class="count" id="cnt" aria-live="polite"></span>
+    </div>
+    <div class="chips2" id="chips" role="group" aria-label="Filter by niche"></div>
+  </div>
   <div class="works" id="works"></div>
   <div class="cta-band" style="margin-top:56px">
     <div><h2 class="d">Want one for<br><span class="o">your business?</span></h2><p>We'll build a site like these for your niche, with AI chat and booking built in.</p></div>
@@ -177,14 +206,14 @@ a.work:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px
 {
 /* Add a finished site by filling in url (and optionally img: 'assets/work/<file>.webp', a 4:3 screenshot). */
 const WORKS = [
-  { niche:'Real estate', name:'Alomgir Realtor', d:'Listings, home valuation requests and a booking flow for a local realtor.', url:'https://alomgir-realtor.flowgenius.tech/', c1:'#1f3a5f', c2:'#ff5a00', icon:'house' },
-  { niche:'Food & drink', name:'Restaurant & cafe', d:'Menu, table reservations, online ordering and reviews.', url:'', c1:'#7c2d12', c2:'#fdba74', icon:'fork' },
-  { niche:'Local services', name:'HVAC & plumbing', d:'Emergency call button, service areas, quote requests and a voice agent for after-hours calls.', url:'', c1:'#1e40af', c2:'#93c5fd', icon:'wrench' },
-  { niche:'Wellness', name:'Med spa & wellness', d:'Treatment menu, before-and-after gallery and online appointments.', url:'', c1:'#9d174d', c2:'#f9a8d4', icon:'spark' },
-  { niche:'Professional', name:'Law firm', d:'Practice areas, free case evaluation form and consultation booking.', url:'', c1:'#292524', c2:'#d6b98c', icon:'scale' },
-  { niche:'Mortgage & loans', name:'Mortgage broker', d:'Rate calculator, pre-approval form and a chat assistant that answers loan questions.', url:'', c1:'#14532d', c2:'#86efac', icon:'coin' },
-  { niche:'Shops & brands', name:'Online store', d:'Product catalog, checkout and a shopping assistant that recommends products.', url:'', c1:'#4c1d95', c2:'#c4b5fd', icon:'bag' },
-  { niche:'Startups & tech', name:'SaaS startup', d:'Product tour, pricing plans, waitlist and demo booking.', url:'', c1:'#111827', c2:'#a3e635', icon:'rocket' }
+  { niche:'Real estate', name:'Alomgir Realtor', type:'Realtor', style:'Editorial', start:true, d:'Listings, home valuation requests and a booking flow for a local realtor.', url:'https://alomgir-realtor.flowgenius.tech/', c1:'#1f3a5f', c2:'#ff5a00', icon:'house' },
+  { niche:'Food & drink', name:'Restaurant & cafe', type:'Restaurant', style:'Warm & rustic', d:'Menu, table reservations, online ordering and reviews.', url:'', c1:'#7c2d12', c2:'#fdba74', icon:'fork' },
+  { niche:'Local services', name:'HVAC & plumbing', type:'Plumber', style:'Bold & direct', d:'Emergency call button, service areas, quote requests and a voice agent for after-hours calls.', url:'', c1:'#1e40af', c2:'#93c5fd', icon:'wrench' },
+  { niche:'Wellness', name:'Med spa & wellness', type:'Med spa', style:'Soft & airy', d:'Treatment menu, before-and-after gallery and online appointments.', url:'', c1:'#9d174d', c2:'#f9a8d4', icon:'spark' },
+  { niche:'Professional', name:'Law firm', type:'Attorney', style:'Classic serif', d:'Practice areas, free case evaluation form and consultation booking.', url:'', c1:'#292524', c2:'#d6b98c', icon:'scale' },
+  { niche:'Mortgage & loans', name:'Mortgage broker', type:'Loan officer', style:'Swiss & grid', d:'Rate calculator, pre-approval form and a chat assistant that answers loan questions.', url:'', c1:'#14532d', c2:'#86efac', icon:'coin' },
+  { niche:'Shops & brands', name:'Online store', type:'Brand shop', style:'Minimal', d:'Product catalog, checkout and a shopping assistant that recommends products.', url:'', c1:'#4c1d95', c2:'#c4b5fd', icon:'bag' },
+  { niche:'Startups & tech', name:'SaaS startup', type:'Tech startup', style:'Dark & neon', d:'Product tour, pricing plans, waitlist and demo booking.', url:'', c1:'#111827', c2:'#a3e635', icon:'rocket' }
 ];
 const ICON = {
   house:'<path d="M0 22 30 -2 60 22v32H38V36H22v18H0z" fill="#fff"/>',
@@ -213,23 +242,34 @@ const mock = w => `<svg viewBox="0 0 400 300" aria-hidden="true">
   <g transform="translate(270 92)" opacity=".95">${ICON[w.icon]}</g>
   ${[0,1,2].map(i => `<rect x="${44+i*108}" y="200" width="96" height="60" rx="8" fill="#f4f4f5"/><rect x="${54+i*108}" y="212" width="40" height="6" rx="3" fill="${w.c1}"/><rect x="${54+i*108}" y="226" width="70" height="5" rx="2.5" fill="#d4d4d8"/><rect x="${54+i*108}" y="236" width="56" height="5" rx="2.5" fill="#d4d4d8"/>`).join('')}
 </svg>`;
-const card = w => {
+const pad = n => String(n).padStart(2, '0');
+const shotOf = w => w.img ? `<img src="${esc(w.img)}" alt="" style="width:100%;height:100%;object-fit:cover">` : mock(w);
+const card = (w, i) => {
   const live = !!w.url;
-  const shot = w.img ? `<img src="${esc(w.img)}" alt="" style="width:100%;height:100%;object-fit:cover">` : mock(w);
-  const inner = `<figure class="shot">${shot}<span class="st${live ? ' live' : ''}">${live ? 'Live site' : 'Coming soon'}</span></figure>
-    <div class="wb"><small>${esc(w.niche)}</small><h3 class="d">${esc(w.name)}</h3><p>${esc(w.d)}</p><span class="go">${live ? 'Visit website →' : 'In progress'}</span></div>`;
-  return live ? `<a class="work" href="${esc(w.url)}" target="_blank" rel="noopener" data-s="live">${inner}</a>` : `<article class="work soon" data-s="soon">${inner}</article>`;
+  const inner = `<figure class="shot">${shotOf(w)}<span class="st${live ? ' live' : ''}">${live ? 'Live site' : 'Coming soon'}</span></figure>
+    <div class="wb"><div class="top2"><span class="num">${pad(i + 1)}</span>${w.start ? '<span class="badge2">Start here</span>' : ''}</div>
+    <h3 class="d">${esc(w.name)}</h3><div class="type">${esc(w.type)}</div><p>${esc(w.d)}</p>
+    <div class="tags2"><span>${esc(w.niche)}</span><span>${esc(w.style)}</span></div>
+    <span class="go">${live ? 'Visit website →' : 'In progress'}</span></div>`;
+  const attrs = `id="${w.icon}" data-n="${esc(w.niche)}" data-s="${live ? 'live' : 'soon'}"`;
+  return live ? `<a class="work" href="${esc(w.url)}" target="_blank" rel="noopener" ${attrs}>${inner}</a>` : `<article class="work soon" ${attrs}>${inner}</article>`;
 };
 const box = document.getElementById('works');
-box.innerHTML = WORKS.map(card).join('');
-const F = [['all','All niches'],['live','Live sites'],['soon','Coming soon']];
-const flt = document.getElementById('flt');
-flt.innerHTML = F.map(([k,l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('');
-flt.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  flt.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  box.querySelectorAll('.work').forEach(c => { c.hidden = !(b.dataset.f === 'all' || c.dataset.s === b.dataset.f); });
-});
+box.innerHTML = WORKS.map(card).join('') + '<p class="empty" hidden>No sites match yet. More niches are on the way.</p>';
+document.getElementById('hcount').textContent = WORKS.length;
+document.getElementById('feat').innerHTML = WORKS.slice(0, 4).map(w => `<a class="fi" href="#${w.icon}"><figure class="shot">${shotOf(w)}</figure><b>${esc(w.name)}</b><span>${esc(w.type)}</span></a>`).join('');
+const chips = document.getElementById('chips'), sel = document.getElementById('sel'), cnt = document.getElementById('cnt');
+chips.innerHTML = ['All', ...WORKS.map(w => w.niche)].map((n, i) => `<button type="button" data-n="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join('');
+let niche = 'All';
+const apply = () => {
+  let shown = 0;
+  box.querySelectorAll('.work').forEach(c => { const ok = (niche === 'All' || c.dataset.n === niche) && (sel.value === 'all' || c.dataset.s === sel.value); c.hidden = !ok; if (ok) shown++; });
+  box.querySelector('.empty').hidden = shown > 0;
+  cnt.textContent = `${shown} of ${WORKS.length} sites`;
+};
+chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; niche = b.dataset.n; chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); apply(); });
+sel.addEventListener('change', apply);
+apply();
 document.querySelectorAll('[data-wm]').forEach(b => { b.innerHTML = [...'FlowGenius'].map((c, i) => `<span class="${i > 3 ? 'g' : ''}" style="--i:${i}">${c}</span>`).join(''); });
 // footer copy of the logo animates when scrolled into view
 const fl = document.querySelector('footer .logo');
