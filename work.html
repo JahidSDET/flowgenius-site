@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our work — FlowGenius</title>
-<meta name="claude:search" content="Portfolio page for the FlowGenius AI agency showing sample websites for eight business niches, starting with a live real estate site. A featured row, niche filter chips with a live count, and numbered cards with category and style tags; coming-soon placeholders, in the same white, black and orange style as the main site. Agency portfolio, case studies, website showcase.">
+<meta name="claude:search" content="Portfolio page for the FlowGenius AI agency showing sample websites for eight business niches, starting with a live real estate site. Niche filter chips with a live count, and numbered cards with category and style tags; coming-soon placeholders, in the same white, black and orange style as the main site. Agency portfolio, case studies, website showcase.">
 <meta name="description" content="Sample websites FlowGenius builds for real estate, restaurants, local services, wellness, law, mortgage, online stores and startups.">
 <link rel="icon" type="image/png" href="assets/fg-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -187,8 +187,6 @@ a.work:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px
   <span class="lab">The FlowGenius website library</span>
   <h1 class="d" style="margin-top:14px"><span id="hcount">8</span> websites,<br><span class="o">one for every niche</span></h1>
   <p>A library of AI-powered sites we build for local businesses. Pick your industry, open the live example, then let us build one with your details, chat and booking included. <a href="index.html#contact" data-audit style="color:var(--or);font-weight:700">First time? Get a free audit →</a></p>
-  <h2 class="lab" style="margin:40px 0 0">Start with one of these</h2>
-  <div class="feat" id="feat"></div>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap">
@@ -265,7 +263,6 @@ const card = (w, i) => {
 const box = document.getElementById('works');
 box.innerHTML = WORKS.map(card).join('') + '<p class="empty" hidden>No sites match yet. More niches are on the way.</p>';
 document.getElementById('hcount').textContent = WORKS.length;
-document.getElementById('feat').innerHTML = WORKS.slice(0, 4).map(w => `<a class="fi" href="#${w.icon}"><figure class="shot">${shotOf(w)}</figure><b>${esc(w.name)}</b><span>${esc(w.type)}</span></a>`).join('');
 const chips = document.getElementById('chips'), sel = document.getElementById('sel'), cnt = document.getElementById('cnt');
 chips.innerHTML = ['All', ...WORKS.map(w => w.niche)].map((n, i) => `<button type="button" data-n="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join('');
 let niche = 'All';
