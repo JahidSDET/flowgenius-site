@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowGenius — AI agency</title>
-<meta name="claude:search" content="One-page website for FlowGenius, an AI agency offering an AI website builder, voice AI agents, a chat widget and application development. Animated orange and white FG monogram logo. White page with a robotic hand holding a frosted glass card, heavy condensed black and orange type, service cards, a live chat widget demo and a contact form with a Book a call button. Agency landing page.">
+<meta name="claude:search" content="One-page website for FlowGenius, an AI agency offering an AI website builder, voice AI agents, a chat widget, application development and n8n workflow automation with Claude. Animated orange and white FG monogram logo. White page with a robotic hand holding a frosted glass card, heavy condensed black and orange type, service cards, an n8n + Claude automation section with a workflow picture, a live chat widget demo and a contact form with a Book a call button. Agency landing page.">
 <meta name="description" content="FlowGenius builds AI websites, voice AI agents, chat widgets and custom applications for growing businesses.">
 <link rel="icon" type="image/png" href="assets/fg-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,6 +74,23 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);fl
 .svc:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px 50px -28px rgba(255,90,0,.45)}
 .svc figure{margin:0;aspect-ratio:4/3;border-radius:14px;background:radial-gradient(circle at 70% 30%,#fff,#eceef1);overflow:hidden;display:grid;place-items:center}
 .svc figure svg{width:78%;height:78%}
+.svc.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.svc.wide figure{aspect-ratio:auto;background:#1e1e22;border-radius:16px}
+.svc.wide figure img{width:100%;height:auto;display:block}
+.svc.wide .txt{display:flex;flex-direction:column;gap:14px;align-items:flex-start}.svc.wide .lab{color:var(--or)}.svc.wide h3{font-size:clamp(30px,3.4vw,44px)}.svc.wide ul{margin:0}
+@media(max-width:860px){.svc.wide{grid-template-columns:minmax(0,1fr)}}
+/* automation */
+.auto{background:#111;color:#f4f4f4}.auto .lab{color:#8d8d95}.auto .head p{color:#b4b4bb}.auto h2{font-size:clamp(40px,5vw,64px)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+.how div{border-top:2px solid var(--or);padding-top:14px}.how b{display:block;font:400 24px Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:4px}.how p{margin:0;color:#b4b4bb;font-size:15px}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+@media(max-width:1020px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.uses{grid-template-columns:minmax(0,1fr)}}
+.use{border:1px solid #2c2c31;border-radius:18px;padding:20px;background:#18181b;display:flex;flex-direction:column;gap:8px;transition:border-color .25s,transform .25s}
+.use:hover{border-color:var(--or);transform:translateY(-3px)}
+.use h3{font:400 24px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}.use p{margin:0;color:#b4b4bb;font-size:15px}
+.use .flow{font-size:12.5px;letter-spacing:.04em;color:#ff9a5c;font-weight:700}
+.use .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#111;background:var(--or);border-radius:999px;padding:3px 9px}
 .svc h3{font-size:30px}.svc p{margin:0;color:var(--mut);font-size:15px}
 .svc ul{margin:auto 0 0;padding:0;list-style:none;font-size:14px;display:grid;gap:4px}.svc li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-right:10px;vertical-align:middle}
 /* demo */
@@ -134,7 +151,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="FlowGenius home"><span class="mk"><img src="assets/fg-mark.png" alt="" width="46" height="46"></span><span class="wm"><b data-wm>FlowGenius</b><small>SMART WORKFLOW SYSTEMS</small></span></a>
-  <div class="links"><a href="work.html">Our work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#demo">Live demo</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="work.html">Our work</a><a href="#services">Services</a><a href="#automation">Automation</a><a href="#pricing">Pricing</a><a href="#demo">Live demo</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
   <a class="btn or" href="#contact" data-book>Book a call</a>
 </div></nav>
 
@@ -143,9 +160,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <!-- NICHE: change the target niche in the label and lead below -->
     <span class="lab">For <span data-niche>small &amp; local service businesses</span></span>
     <h1 class="d" style="margin-top:18px">Stop losing<br>customers to<br><span class="o">missed calls.</span></h1>
-    <p class="lead">Slow replies, missed calls and an outdated website quietly cost <span data-niche>small and local service businesses</span> new customers every week. FlowGenius fixes that with an AI-built website, a voice agent that answers every call, a chat widget that captures leads around the clock, and custom apps that take the busywork off your plate.</p>
+    <p class="lead">Slow replies, missed calls and an outdated website quietly cost <span data-niche>small and local service businesses</span> new customers every week. FlowGenius fixes that with an AI-built website, a voice agent that answers every call, a chat widget that captures leads around the clock, custom apps, and n8n automations powered by Claude that take the busywork off your plate.</p>
     <div class="cta"><a class="btn or" href="#contact" data-audit>Get Free Audit</a><a class="btn ghost" href="#demo">Try the chat demo</a></div>
-    <div class="tags"><span>Websites</span><span>Voice AI</span><span>Chat</span><span>Apps</span></div>
+    <div class="tags"><span>Websites</span><span>Voice AI</span><span>Chat</span><span>Apps</span><span>Automation</span></div>
   </div>
   <!-- IMAGE SLOT hero-hand: user-supplied robot hand image (FlowGenius logo and name added in place of the original branding) -->
   <figure class="vis" data-slot="hero-hand">
@@ -154,9 +171,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></header>
 
 <section class="band" id="services"><div class="wrap">
-  <div class="head"><div><span class="lab">What we build</span><h2 class="d" style="margin-top:12px">Four ways<br>we put <span class="o">AI</span> to work</h2></div>
+  <div class="head"><div><span class="lab">What we build</span><h2 class="d" style="margin-top:12px">Five ways<br>we put <span class="o">AI</span> to work</h2></div>
   <p>Pick one service or combine them. Every build is designed around your customers, wired into the tools you already use, and handed over ready to run. <a href="work.html" style="color:var(--or);font-weight:700">See sample websites →</a></p></div>
   <div class="grid" id="svcs"></div>
+</div></section>
+
+<section class="band auto" id="automation"><div class="wrap">
+  <div class="head"><div><span class="lab">n8n + Claude</span><h2 class="d" style="margin-top:12px">Put your busywork<br>on <span class="o">autopilot</span></h2></div>
+  <p>n8n is the open workflow engine that connects your apps. Claude is the AI that reads, thinks and writes. Together they handle the repetitive jobs your team does every day, and hand you the decisions.</p></div>
+  <div class="how">
+    <div><b>1 · A trigger fires</b><p>A new email, a form, a call, a new row in a sheet, or a schedule like every morning at 9.</p></div>
+    <div><b>2 · Claude decides</b><p>Claude reads the message or data, sorts it, scores it, and writes the reply, summary or report.</p></div>
+    <div><b>3 · n8n acts</b><p>The result goes where it belongs: your inbox, CRM, Google Sheets, Telegram, Slack or WhatsApp.</p></div>
+  </div>
+  <div class="uses" id="uses"></div>
+  <div class="cta" style="margin-top:34px"><a class="btn or" href="#contact" data-auto>Automate a task</a><span style="color:#b4b4bb;align-self:center;font-size:15px">Priced per workflow. Tell us one task that eats your week.</span></div>
 </div></section>
 
 <section class="band" id="pricing" style="background:var(--bg2)"><div class="wrap">
@@ -205,13 +234,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="fld"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required><span class="err"></span></div>
     <div class="fld"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
     <div class="fld"><label for="co">Company</label><input id="co" name="company" autocomplete="organization"><span class="err"></span></div>
-    <div class="fld"><label for="s">Service</label><select id="s" name="service"><option>Free audit</option><option>AI website builder</option><option>Voice AI agent</option><option>Chat widget</option><option>Application development</option><option>Not sure yet</option></select><span class="err"></span></div>
+    <div class="fld"><label for="s">Service</label><select id="s" name="service"><option>Free audit</option><option>AI website builder</option><option>Voice AI agent</option><option>Chat widget</option><option>Application development</option><option>n8n workflow automation</option><option>Not sure yet</option></select><span class="err"></span></div>
     <div class="fld w"><label for="msg">How can we help?</label><textarea id="msg" name="message" required></textarea><span class="err"></span></div>
     <div class="fld w"><button class="btn or" type="submit" style="justify-self:start">Send message</button></div>
   </form>
 </div></section>
 
-<footer><div class="wrap" style="align-items:center"><a class="logo lg" href="#top" aria-label="FlowGenius home"><span class="mk"><img src="assets/fg-mark.png" alt="" width="46" height="46"></span><span class="wm"><b data-wm>FlowGenius</b><small>SMART WORKFLOW SYSTEMS</small></span></a><span>© <span id="yr"></span> FlowGenius · AI websites, voice agents, chat and apps · flowgenius.tech</span></div></footer>
+<footer><div class="wrap" style="align-items:center"><a class="logo lg" href="#top" aria-label="FlowGenius home"><span class="mk"><img src="assets/fg-mark.png" alt="" width="46" height="46"></span><span class="wm"><b data-wm>FlowGenius</b><small>SMART WORKFLOW SYSTEMS</small></span></a><span>© <span id="yr"></span> FlowGenius · AI websites, voice agents, chat, apps and automation · flowgenius.tech</span></div></footer>
 
 <script>
 {
@@ -239,9 +268,25 @@ const svcs = [
   { k:'web', slot:'service-website', t:'AI website builder', d:'Fast, beautiful sites generated and tuned with AI, written for your customers and built to turn visits into bookings.', l:['Copy, design and SEO in days','Built-in lead capture','Easy edits after launch'] },
   { k:'voice', slot:'service-voice', t:'Voice AI agents', d:'A natural-sounding phone agent that answers every call, qualifies callers and books appointments, day or night.', l:['Answers calls 24/7','Books into your calendar','Call summaries to your inbox'] },
   { k:'chat', slot:'service-chat', t:'Chat widget', d:'A smart chat assistant on your site, trained on your business, that answers questions and captures leads.', l:['Trained on your FAQs and prices','Hands off to a human','Works on any website'] },
-  { k:'app', slot:'service-apps', t:'Application development', d:'Custom web and mobile apps with AI built in, from internal tools and dashboards to customer portals.', l:['Web and mobile','Automations and integrations','Built to scale with you'] }
+  { k:'app', slot:'service-apps', t:'Application development', d:'Custom web and mobile apps with AI built in, from internal tools and dashboards to customer portals.', l:['Web and mobile','Automations and integrations','Built to scale with you'] },
+  { k:'n8n', wide:true, t:'n8n workflow automation', d:'We connect your apps with n8n and put Claude in the middle to read, decide and write. Emails get answered, leads get qualified, reports send themselves, and your team only steps in when it matters.', l:['Claude reads, sorts and replies','Connects your email, CRM, sheets and chat apps','Self-hosted, so your data stays private'] }
 ];
-document.getElementById('svcs').innerHTML = svcs.map(s => `<article class="svc"><figure data-slot="${s.slot}"><svg viewBox="0 0 120 104" aria-hidden="true">${icon[s.k]}</svg></figure><h3 class="d">${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('svcs').innerHTML = svcs.map(s => s.wide ? `<article class="svc wide"><figure><img src="assets/n8n-claude-workflow.webp" width="2420" height="830" loading="lazy" alt="One of our n8n workflows: a daily trigger fetches open Jira bugs, Claude Sonnet rates the risk, and a switch routes the right email report to the team or manager"></figure><div class="txt"><span class="lab">New · n8n + Claude</span><h3 class="d">${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn or" href="#automation">See what we automate</a></div></article>` : `<article class="svc"><figure data-slot="${s.slot}"><svg viewBox="0 0 120 104" aria-hidden="true">${icon[s.k]}</svg></figure><h3 class="d">${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+/* ---- n8n + Claude use cases (tag:true = we have built this one) ---- */
+const USES = [
+  { t:'Customer inquiry triage', f:'Form → Claude → Telegram', d:'Every inquiry is sorted by type and urgency, summarized, and sent to your phone with a ready-to-send reply.', built:true },
+  { t:'Email auto-replies', f:'Gmail → Claude → Gmail', d:'Price and booking questions get a personal, accurate answer in minutes, drafted from your own price list.', built:true },
+  { t:'Daily reports that write themselves', f:'Schedule → Jira / Sheets → Claude → Email', d:'Claude reviews your data each morning, flags what is risky, and emails the right people.', built:true },
+  { t:'Lead qualification', f:'Website / ads → Claude → CRM', d:'New leads are scored, enriched and added to your CRM, and the hot ones get a call or text right away.' },
+  { t:'Documents and invoices', f:'Email attachment → Claude → Sheets', d:'Claude pulls names, totals and dates out of PDFs, invoices and receipts, and files them for you.' },
+  { t:'Answers from your own docs', f:'Chat / Slack → Claude → your docs', d:'Staff or customers ask a question and get an answer from your manuals, policies or API docs.', built:true },
+  { t:'Reviews and social posts', f:'Google reviews → Claude → reply', d:'Thank happy customers, flag unhappy ones, and turn your updates into ready-to-post content.' },
+  { t:'Bookings and reminders', f:'Calendar → Claude → SMS / WhatsApp', d:'Confirmations, reminders and follow-ups go out on time, written in your tone, so fewer people no-show.' },
+  { t:'AI agents with tools', f:'Claude agent + n8n tools', d:'An assistant that can look up orders, update records and take action across your apps, with you approving the big steps.' }
+];
+document.getElementById('uses').innerHTML = USES.map(u => `<article class="use">${u.built ? '<span class="tag">Built</span>' : ''}<h3>${u.t}</h3><span class="flow">${u.f}</span><p>${u.d}</p></article>`).join('');
+document.querySelectorAll('[data-auto]').forEach(a => a.addEventListener('click', () => { document.getElementById('s').value = 'n8n workflow automation'; }));
 
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -280,7 +325,8 @@ document.getElementById('plans').addEventListener('click', e => { const a = e.ta
 /* ---- chat demo ---- */
 const msgs = document.getElementById('msgs'), chips = document.getElementById('chips');
 const A = [
-  { q:'What do you offer?', k:/offer|service|do you|what/i, a:'We build four things: AI websites, voice AI agents that answer your phone, chat widgets like me, and custom applications. Want details on one?' },
+  { q:'What do you offer?', k:/offer|service|do you|what/i, a:'We build five things: AI websites, voice AI agents that answer your phone, chat widgets like me, custom applications, and n8n workflow automations powered by Claude. Want details on one?' },
+  { q:'What can you automate?', k:/automat|n8n|workflow|claude|zap|busywork/i, a:'With n8n and Claude we automate the repetitive work: replying to inquiries, sorting your inbox, qualifying leads into your CRM, daily reports, reading invoices and documents, and sending alerts to Telegram, Slack or email. Tell us one task that eats your week and we will map it.' },
   { q:'How does the voice agent work?', k:/voice|phone|call/i, a:'It answers your business line with a natural voice, answers questions, qualifies the caller and books them straight into your calendar. You get a summary of every call.' },
   { q:'How long does a website take?', k:/website|site|long|time|fast/i, a:'Most AI websites go live in one to two weeks, including copy, design and lead capture.' },
   { q:'Can I book a call?', k:/book|meet|price|cost|talk|contact/i, a:'Of course. Scroll down to the contact section or tap "Book a call" at the top, and we will find a time that suits you.' }
