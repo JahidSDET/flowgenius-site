@@ -354,6 +354,23 @@ form.f{background:var(--bg);border:1px solid var(--line);border-radius:24px;padd
 .ghost-t .o{-webkit-text-stroke-color:color-mix(in srgb,var(--or) 35%,transparent);color:transparent}
 .glow{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,90,0,.22),transparent 65%);filter:blur(10px)}
 @media(prefers-reduced-motion:reduce){[data-speed],[data-drift]{translate:none}}
+/* stacking cards (proof): each card sticks a little lower than the last, so the next one slides up over it;
+   JS sets --cover (0..n) on a card as later cards cover it, which shrinks and dims it */
+.proofs.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:980px;margin:0 auto;counter-reset:pf;padding-bottom:8vh}
+.stack .pf{position:sticky;top:calc(96px + var(--i,0)*22px);min-height:min(400px,70vh);counter-increment:pf;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);grid-auto-rows:min-content;column-gap:clamp(20px,4vw,56px);row-gap:12px;align-content:start;padding:clamp(22px,3.4vw,40px);
+  box-shadow:0 -1px 0 var(--line),0 -24px 50px -34px rgba(0,0,0,.35);transform-origin:50% 0;scale:calc(1 - var(--cover,0)*.05);filter:brightness(calc(1 - var(--cover,0)*.12));will-change:scale}
+.stack .pf>.tag,.stack .pf>h3,.stack .pf>.flow{grid-column:1}.stack .pf>.tag{justify-self:start}
+.stack .pf h3{font-size:clamp(32px,4vw,52px)}
+.stack .pf ol{grid-column:2;grid-row:1/span 4;gap:18px;align-self:center}
+.stack .pf li{font-size:16px}
+.stack .pf::after{content:"0" counter(pf) " / 03";grid-column:1;align-self:end;margin-top:24px;font:400 15px Anton,Impact,sans-serif;letter-spacing:.16em;color:var(--mut)}
+.stack .pf:nth-child(2){background:#111;color:#f4f4f4;border-color:#2c2c31}
+.stack .pf:nth-child(2) li:nth-child(1) b,.stack .pf:nth-child(2)::after{color:#8d8d95}.stack .pf:nth-child(2) li:nth-child(2) b{color:#fff}
+.stack .pf:nth-child(2) .tag{background:var(--or)}
+.stack .pf:nth-child(3){background:var(--or);color:#111;border-color:var(--or)}
+.stack .pf:nth-child(3) .flow,.stack .pf:nth-child(3) li b,.stack .pf:nth-child(3)::after{color:#111}.stack .pf:nth-child(3) li:nth-child(1) b{color:rgba(17,17,17,.6)}
+@media(max-width:760px){.stack .pf{grid-template-columns:minmax(0,1fr);top:calc(84px + var(--i,0)*14px);min-height:0}.stack .pf ol{grid-column:1;grid-row:auto;margin-top:6px}.stack .pf::after{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.stack .pf{scale:none;filter:none}}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
@@ -414,10 +431,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band" id="proof" style="background:var(--bg2)"><div class="wrap">
   <div class="head"><div><span class="lab">Proof</span><h2 class="d" style="margin-top:12px">Real builds,<br>not <span class="o">mockups</span></h2></div>
   <p>These workflows are built and running in our own n8n today. Each one follows the same pattern we use for clients: find the job that eats the week, build the AI that does it, and keep a person in charge of the decisions.</p></div>
-  <div class="proofs">
-    <article class="pf"><span class="tag">Running in our n8n</span><h3 class="d">AI QA manager</h3><span class="flow">Daily schedule → Jira → Claude → email</span><ol><li><b>Before</b><span>Someone had to open Jira every morning, read every open bug and decide what needed escalating.</span></li><li><b>Build</b><span>Each morning n8n pulls the open bugs, Claude Sonnet rates the risk of each one, and a switch routes the right report.</span></li><li><b>Result</b><span>The risk review runs itself. The team gets a daily summary, and the manager only hears about the high-risk bugs.</span></li></ol></article>
-    <article class="pf"><span class="tag">Running in our n8n</span><h3 class="d">Customer inquiry triage</h3><span class="flow">Web form → AI → Telegram</span><ol><li><b>Before</b><span>Inquiries landed in an inbox and waited until someone had time to read, sort and answer them.</span></li><li><b>Build</b><span>A form submission triggers n8n, the AI sorts it by type and urgency, writes a summary and drafts a reply.</span></li><li><b>Result</b><span>Every inquiry reaches the owner’s phone already sorted and summarized, with a reply ready to send.</span></li></ol></article>
-    <article class="pf"><span class="tag">Running in our n8n</span><h3 class="d">Price inquiry auto-reply</h3><span class="flow">Email → AI → price list → reply</span><ol><li><b>Before</b><span>Price questions by email sat in the inbox until someone looked up the numbers and typed an answer.</span></li><li><b>Build</b><span>n8n watches the inbox, the AI reads the question, checks the current price list and writes a personal reply.</span></li><li><b>Result</b><span>Each price question gets an accurate, personal answer from the live price list without anyone typing it.</span></li></ol></article>
+  <div class="proofs stack" id="stack">
+    <article class="pf" style="--i:0"><span class="tag">Running in our n8n</span><h3 class="d">AI QA manager</h3><span class="flow">Daily schedule → Jira → Claude → email</span><ol><li><b>Before</b><span>Someone had to open Jira every morning, read every open bug and decide what needed escalating.</span></li><li><b>Build</b><span>Each morning n8n pulls the open bugs, Claude Sonnet rates the risk of each one, and a switch routes the right report.</span></li><li><b>Result</b><span>The risk review runs itself. The team gets a daily summary, and the manager only hears about the high-risk bugs.</span></li></ol></article>
+    <article class="pf" style="--i:1"><span class="tag">Running in our n8n</span><h3 class="d">Customer inquiry triage</h3><span class="flow">Web form → AI → Telegram</span><ol><li><b>Before</b><span>Inquiries landed in an inbox and waited until someone had time to read, sort and answer them.</span></li><li><b>Build</b><span>A form submission triggers n8n, the AI sorts it by type and urgency, writes a summary and drafts a reply.</span></li><li><b>Result</b><span>Every inquiry reaches the owner’s phone already sorted and summarized, with a reply ready to send.</span></li></ol></article>
+    <article class="pf" style="--i:2"><span class="tag">Running in our n8n</span><h3 class="d">Price inquiry auto-reply</h3><span class="flow">Email → AI → price list → reply</span><ol><li><b>Before</b><span>Price questions by email sat in the inbox until someone looked up the numbers and typed an answer.</span></li><li><b>Build</b><span>n8n watches the inbox, the AI reads the question, checks the current price list and writes a personal reply.</span></li><li><b>Result</b><span>Each price question gets an accurate, personal answer from the live price list without anyone typing it.</span></li></ol></article>
   </div>
   <p class="plink">Want to see a client site? <a href="https://alomgir-realtor.flowgenius.tech/" target="_blank" rel="noopener">Alomgir Realtor is live →</a> or browse <a href="work.html">our sample websites →</a></p>
 </div></section>
@@ -657,6 +674,25 @@ f.addEventListener('submit', async e => {
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
   mq.addEventListener?.('change', () => { if (mq.matches) els.forEach(el => { el.style.removeProperty('--py'); el.style.removeProperty('--px'); }); else req(); });
   req();
+})();
+
+// stacking cards: as each later card slides up over a stuck card, raise that card's --cover so it shrinks and dims
+(() => {
+  const box = document.getElementById('stack'); if (!box) return;
+  const cards = [...box.querySelectorAll('.pf')], mq = matchMedia('(prefers-reduced-motion: reduce)');
+  let queued = false, vis = false;
+  const tick = () => {
+    queued = false;
+    const r = cards.map(c => c.getBoundingClientRect());
+    cards.forEach((c, i) => {
+      let cover = 0;
+      for (let j = i + 1; j < cards.length; j++) cover += Math.min(1, Math.max(0, (r[i].bottom - r[j].top) / r[i].height));
+      c.style.setProperty('--cover', cover.toFixed(3));
+    });
+  };
+  const req = () => { if (vis && !queued && !mq.matches) { queued = true; requestAnimationFrame(tick); } };
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; req(); }).observe(box); else vis = true;
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); req();
 })();
 }
 </script>
