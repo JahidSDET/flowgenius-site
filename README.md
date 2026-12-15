@@ -1,6 +1,6 @@
 # FlowGenius site
 
-One-page website for FlowGenius (flowgenius.tech): hero, four services (AI website builder, voice AI agents, chat widget, application development), chat widget demo, process, and contact form.
+One-page website for FlowGenius (flowgenius.tech): hero, jobs to be done (each with In / Out / Runs on), n8n + Claude automation, proof cards (Before / Build / Result), starting-at pricing, chat widget demo, process, FAQ, and a job request form. Organization, Service and FAQPage structured data sit in a JSON-LD block in the head; if you edit the FAQ, update both the HTML and that block.
 
 It is a single static page with no build step: `index.html` plus `assets/`. It can be hosted anywhere that serves static files (Vercel, Hostinger, GitHub Pages, Netlify).
 
@@ -8,7 +8,7 @@ It is a single static page with no build step: `index.html` plus `assets/`. It c
 
 At the top of the script in `index.html`:
 
-- `FORM_ENDPOINT`: URL that receives contact form submissions as JSON (for example an n8n webhook). Empty means the form shows a "not connected" message.
+- `FORM_ENDPOINT`: URL that receives job requests as JSON (for example an n8n webhook). Fields: `name`, `email`, `company`, `job`, `bottleneck`, `link`, `start` ("Quick fixed-scope build" or "Custom workflow / free audit"), plus `service`/`message` copies for older handlers. Empty means the form shows a "not connected" message.
 - `BOOK_URL`: booking link (Calendly, Cal.com) used by the "Book a call" buttons.
 
 ## Payments (Stripe Payment Links)
@@ -25,7 +25,7 @@ const STRIPE_LINKS = {
 };
 ```
 
-3. Change the prices in `PLANS` to match. They are placeholders.
+3. Change the prices and turnaround (`turn`) in `PLANS` to match. They are placeholders.
 
 While a link is empty, that plan shows a "Get a quote" button that opens the contact form. Once a `https://buy.stripe.com/...` link is filled in, it shows "Subscribe" (monthly) and "Pay setup fee" (one-time) instead. Commit and push, and the site updates.
 
