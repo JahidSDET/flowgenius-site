@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Portfolio page: same voice, colour and type as the home page. Cards behave like browser windows previewing each niche site. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e10);--bg2:light-dark(#f4f4f5,#17171a);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5b5b62,#a3a3ab);--line:light-dark(#e4e4e7,#2a2a2f);--or:#ff5a00;--or2:#ff7a2e;--glass:light-dark(rgba(255,255,255,.55),rgba(30,30,34,.55))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Portfolio page ("Our work"): same voice, colour and type as the home page. Cards behave like browser windows previewing each niche site.
+   The base, nav, logo and footer rules are copied from index.html: keep them in step. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e10);--bg2:light-dark(#f4f4f5,#17171a);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5b5b62,#a3a3ab);--line:light-dark(#e4e4e7,#2a2a2f);--or:#ff5a00}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -24,10 +24,9 @@ a{color:inherit}
 .d{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;margin:0;text-wrap:balance}
 .o{color:var(--or)}
 .lab{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:500}
-.rule{display:block;width:56px;height:4px;background:var(--or);border-radius:2px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px)}.btn.or{background:var(--or);border-color:var(--or);color:#fff}.btn.ghost{background:transparent;color:var(--ink)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.btn:hover{transform:translateY(-2px)}.btn.or{background:var(--or);border-color:var(--or);color:#fff}
+.btn:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
@@ -50,88 +49,11 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);fl
 @media(prefers-reduced-motion:reduce){.mk,.mk::after,.wm b span,.wm small{animation:none}}
 .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}.links a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}.links a:hover{color:var(--ink)}
 @media(max-width:760px){.links{display:none}nav .btn{margin-left:auto}}
-/* hero */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(52px,7.4vw,104px)}
-.hero p.lead{font-size:18px;color:var(--mut);max-width:30em;margin:22px 0 30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.tags{display:flex;flex-wrap:wrap;gap:0;margin-top:34px}.tags span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:2px 14px;border-left:1px solid var(--line)}.tags span:first-child{padding-left:0;border:0}
-.vis{position:relative;margin:0;width:100%;max-width:520px;aspect-ratio:3/4;justify-self:center;container-type:inline-size;animation:float 6s ease-in-out infinite}
-.vis img{width:100%;height:100%;object-fit:contain;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 84%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
-@keyframes float{50%{transform:translateY(-1%)}}
-@media(prefers-reduced-motion:reduce){.vis{animation:none}html{scroll-behavior:auto}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.vis{max-width:440px}}
-/* services */
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.head h2{font-size:clamp(40px,5vw,64px)}.head p{max-width:28em;color:var(--mut);margin:0}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-@media(max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
-.svc{position:relative;border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(180deg,var(--bg),var(--bg2));display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s,border-color .25s}
-.svc:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px 50px -28px rgba(255,90,0,.45)}
-.svc figure{margin:0;aspect-ratio:4/3;border-radius:14px;background:radial-gradient(circle at 70% 30%,#fff,#eceef1);overflow:hidden;display:grid;place-items:center}
-.svc figure svg{width:78%;height:78%}
-.svc h3{font-size:30px}.svc p{margin:0;color:var(--mut);font-size:15px}
-.svc ul{margin:auto 0 0;padding:0;list-style:none;font-size:14px;display:grid;gap:4px}.svc li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-right:10px;vertical-align:middle}
-/* demo */
-.demo{background:#111;color:#f4f4f4}
-.demo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.demo h2{font-size:clamp(40px,5vw,64px)}.demo p{color:#b4b4bb;max-width:30em}
-.demo .lab{color:#8d8d95}
-@media(max-width:860px){.demo .wrap{grid-template-columns:minmax(0,1fr)}}
-.chat{background:#fff;color:#111;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(255,90,0,.5);display:flex;flex-direction:column;height:520px;max-width:440px;width:100%;justify-self:center}
-.chat header{display:flex;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(120deg,var(--or),var(--or2));color:#fff}
-.av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
-.chat header b{display:block;font-size:15px}.chat header small{font-size:12px;opacity:.9}
-.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:#f6f6f7}
-.m{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;animation:pop .25s ease-out}
-.m.b{background:#fff;border:1px solid #e7e7ea;border-bottom-left-radius:4px}
-.m.u{align-self:flex-end;background:#111;color:#fff;border-bottom-right-radius:4px}
-.typing{display:flex;gap:4px;padding:14px}.typing i{width:7px;height:7px;border-radius:50%;background:#bbb;animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes bl{50%{opacity:.3}}@keyframes pop{from{opacity:0;transform:translateY(6px)}}
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px 0;background:#fff;border-top:1px solid #eee}
-.chip{border:1px solid #e1e1e5;background:#fff;border-radius:999px;padding:8px 12px;font:500 13px Manrope,sans-serif;cursor:pointer;min-height:36px;color:#111}.chip:hover{border-color:var(--or);color:var(--or)}
-.chat form{display:flex;gap:8px;padding:12px 14px 14px;background:#fff}
-.chat input{flex:1;border:1px solid #e1e1e5;border-radius:999px;padding:0 16px;font:16px Manrope,sans-serif;min-height:44px;background:#fff;color:#111}
-.send{width:44px;height:44px;border-radius:50%;border:0;background:var(--or);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
-/* pricing */
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-@media(max-width:1020px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}}
-.plan{border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
-.plan.hot{border:2px solid var(--or);box-shadow:0 24px 50px -30px rgba(255,90,0,.6)}
-.plan h3{font-size:28px}.plan .badge{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--or);border-radius:999px;padding:3px 10px}
-.price{display:flex;align-items:baseline;gap:6px;white-space:nowrap}.price b{font:400 44px Anton,Impact,sans-serif}.price span{color:var(--mut)}
-.setup{font-size:14px;color:var(--mut);margin:0}
-.plan ul{margin:4px 0 8px;padding:0;list-style:none;font-size:14px;display:grid;gap:6px}.plan li::before{content:"✓";color:var(--or);font-weight:700;margin-right:8px}
-.plan .acts{margin-top:auto;display:grid;gap:8px}.plan .btn{justify-content:center;width:100%}
-.pnote{margin:22px 0 0;font-size:14px;color:var(--mut)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
-@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
-.step{border-top:2px solid var(--ink);padding-top:18px}.step h3{font-size:28px;margin-bottom:8px}.step p{margin:0;color:var(--mut)}
-.step .d.o{font-size:18px;margin-bottom:6px}
-/* contact */
-.contact{background:var(--bg2)}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
-@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-.contact h2{font-size:clamp(44px,6vw,80px)}
-.info{display:grid;gap:14px;margin-top:28px}.info div{display:flex;flex-direction:column}.info b{font-size:17px}
-form.f{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(max-width:560px){form.f{grid-template-columns:minmax(0,1fr)}}
-.fld{display:flex;flex-direction:column;gap:6px}.fld.w{grid-column:1/-1}
-.fld label{font-size:14px;font-weight:700}
-.fld input,.fld select,.fld textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
-.fld textarea{min-height:130px;resize:vertical}
-.err{color:#d12d00;font-size:13px;min-height:1em}
-.ok{grid-column:1/-1;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--or) 12%,var(--bg));border:1px solid var(--or);font-weight:500}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-/* work page */
+/* work page: hero, filter bar, site cards, closing call to action */
 .whero h1{font-size:clamp(48px,7vw,96px)}.whero p{font-size:18px;color:var(--mut);max-width:36em;margin:20px 0 0}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.filters button{font:500 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.filters button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 @media(max-width:1100px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.works{grid-template-columns:minmax(0,1fr)}}
 .work{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}
@@ -142,7 +64,6 @@ a.work:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px
 .st{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:#fff;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .st.live{background:var(--or);color:#fff}
 .wb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.wb small{font-size:13px;color:var(--or);font-weight:700}
 .wb h3{font-size:26px}.wb p{margin:0;font-size:15px;color:var(--mut)}
 .wb .go{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px}
 .work.soon .go{color:var(--mut);font-weight:500}
@@ -154,11 +75,6 @@ a.work:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px
 .chips2 button:focus-visible,.fbar select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .fbar select{font:500 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px}
 @media(min-width:900px){.sticky{position:sticky;top:70px;z-index:5;background:var(--bg);padding-top:10px}}
-.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
-@media(max-width:900px){.feat{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.feat a{flex:0 0 240px;scroll-snap-align:start}}
-.fi{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
-.fi .shot{border-radius:16px;border:1px solid var(--line)}
-.fi b{font-size:16px}.fi span{font-size:14px;color:var(--mut);margin-top:-6px}
 .num{font:400 15px Anton,Impact,sans-serif;color:var(--mut);letter-spacing:.04em}
 .top2{display:flex;align-items:center;gap:8px}
 .badge2{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--or);color:#fff}
@@ -187,7 +103,7 @@ a.work:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px
 <header class="band whero"><div class="wrap">
   <span class="lab">The FlowGenius website library</span>
   <h1 class="d" style="margin-top:14px"><span id="hcount">8</span> websites,<br><span class="o">one for every niche</span></h1>
-  <p>A library of AI-powered sites we build for local businesses. Pick your industry, open the live example, then let us build one with your details, chat and booking included. <a href="index.html#contact" data-audit style="color:var(--or);font-weight:700">First time? Get a free audit →</a></p>
+  <p>A library of AI-powered sites we build for local businesses. Pick your industry, open the live example, then let us build one with your details, chat and booking included. <a href="index.html#contact" style="color:var(--or);font-weight:700">First time? Get a free audit →</a></p>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap">
@@ -201,7 +117,7 @@ a.work:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px
   <div class="works" id="works"></div>
   <div class="cta-band" style="margin-top:56px">
     <div><h2 class="d">Want one for<br><span class="o">your business?</span></h2><p>We'll build a site like these for your niche, with AI chat and booking built in.</p></div>
-    <a class="btn or" href="index.html#contact" data-audit>Get Free Audit</a>
+    <a class="btn or" href="index.html#contact">Get Free Audit</a>
   </div>
 </div></main>
 
@@ -220,6 +136,7 @@ const WORKS = [
   { niche:'Shops & brands', name:'Online store', type:'Brand shop', style:'Minimal', d:'Product catalog, checkout and a shopping assistant that recommends products.', url:'', c1:'#4c1d95', c2:'#c4b5fd', icon:'bag' },
   { niche:'Startups & tech', name:'SaaS startup', type:'Tech startup', style:'Dark & neon', d:'Product tour, pricing plans, waitlist and demo booking.', url:'', c1:'#111827', c2:'#a3e635', icon:'rocket' }
 ];
+// white icon drawn on each placeholder mockup (tooth, dumbbell and car are spares for new niches)
 const ICON = {
   house:'<path d="M0 22 30 -2 60 22v32H38V36H22v18H0z" fill="#fff"/>',
   tooth:'<path d="M10 0c8 0 12 4 20 4S42 0 50 0c10 0 14 10 10 24-3 10-5 30-12 30-6 0-6-18-18-18S18 54 12 54C5 54 3 34 0 24-4 10 0 0 10 0z" fill="#fff"/>',
@@ -234,6 +151,7 @@ const ICON = {
   car:'<path d="M8 22 16 6h28l8 16h4a4 4 0 0 1 4 4v14h-6a8 8 0 0 1-16 0H22a8 8 0 0 1-16 0H0V26a4 4 0 0 1 4-4zm12-10-5 10h30l-5-10z" fill="#fff"/>'
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// placeholder browser-window mockup in the site's two colours, used until a site has a url or img
 const mock = w => `<svg viewBox="0 0 400 300" aria-hidden="true">
   <defs><linearGradient id="g-${w.icon}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${w.c1}"/><stop offset="1" stop-color="${w.c1}" stop-opacity=".75"/></linearGradient></defs>
   <rect width="400" height="300" fill="#f1f1f3"/>
@@ -261,6 +179,7 @@ const card = (w, i) => {
   const attrs = `id="${w.icon}" data-n="${esc(w.niche)}" data-s="${live ? 'live' : 'soon'}"`;
   return live ? `<a class="work" href="${esc(w.url)}" target="_blank" rel="noopener" ${attrs}>${inner}</a>` : `<article class="work soon" ${attrs}>${inner}</article>`;
 };
+/* ---- render cards and the niche / status filters ---- */
 const box = document.getElementById('works');
 box.innerHTML = WORKS.map(card).join('') + '<p class="empty" hidden>No sites match yet. More niches are on the way.</p>';
 document.getElementById('hcount').textContent = WORKS.length;
@@ -280,10 +199,24 @@ const fit = vp => { const f = vp.querySelector('iframe'); if (f && vp.clientWidt
 const fro = new ResizeObserver(es => es.forEach(e => fit(e.target)));
 document.querySelectorAll('.live-frame .vp').forEach(vp => { fit(vp); fro.observe(vp); });
 apply();
-document.querySelectorAll('[data-wm]').forEach(b => { b.innerHTML = [...'FlowGenius'].map((c, i) => `<span class="${i > 3 ? 'g' : ''}" style="--i:${i}">${c}</span>`).join(''); });
-// footer copy of the logo animates when scrolled into view
+
+/* ---- logo (same as index.html) ---- */
+// split the wordmark into letters so they can rise one by one ("Flow" ink, "Genius" orange)
+document.querySelectorAll('[data-wm]').forEach(b => {
+  b.innerHTML = [...'FlowGenius'].map((c, i) => `<span class="${i > 3 ? 'g' : ''}" style="--i:${i}">${c}</span>`).join('');
+});
+// the footer copy of the logo replays its intro animation when scrolled into view
 const fl = document.querySelector('footer .logo');
-if ('IntersectionObserver' in window && fl) { fl.style.visibility = 'hidden'; const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { fl.style.visibility = ''; fl.querySelectorAll('.mk,.wm b span,.wm small').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }); io.disconnect(); } }); io.observe(fl); }
+if ('IntersectionObserver' in window && fl) {
+  fl.style.visibility = 'hidden';
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    fl.style.visibility = '';
+    fl.querySelectorAll('.mk,.wm b span,.wm small').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+    io.disconnect();
+  });
+  io.observe(fl);
+}
 }
 </script>
 </body>
