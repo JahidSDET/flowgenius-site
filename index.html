@@ -515,6 +515,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <label><input type="radio" name="start" value="Custom workflow / free audit"><span><b>Custom workflow or free audit</b>Look at my process and tell me what pays back first.</span></label>
     </fieldset>
     <div class="fld w"><button class="btn or" type="submit" style="justify-self:start">Send job request</button></div>
+    <p class="fld w" style="font-size:13px;color:var(--mut);margin:0">Your details go only to the FlowGenius team by email, so we can reply about your request. We do not share them.</p>
   </form>
 </div></section>
 
@@ -523,7 +524,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 {
 /* ---- settings: fill these in to go live ---- */
-const FORM_ENDPOINT = '';   // e.g. an n8n webhook URL that receives JSON
+const FORM_ENDPOINT = 'https://n8n.flowgenius.tech/webhook/flowgenius-contact';   // n8n webhook that emails each request; JSON in
 const BOOK_URL = '';        // e.g. Calendly / Cal.com link
 
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
