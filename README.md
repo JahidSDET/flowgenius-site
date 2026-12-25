@@ -8,7 +8,7 @@ It is a static site with no build step: `index.html` (home page), `work.html` (O
 
 At the top of the script in `index.html`:
 
-- `FORM_ENDPOINT`: URL that receives job requests as JSON (for example an n8n webhook). Fields: `name`, `email`, `company`, `job`, `bottleneck`, `link`, `start` ("Quick fixed-scope build" or "Custom workflow / free audit"), plus `service`/`message` copies for older handlers. Empty means the form shows a "not connected" message.
+- `FORM_ENDPOINT`: URL that receives job requests as JSON (for example an n8n webhook). Fields: `name`, `email`, `company`, `job`, `bottleneck`, `link`, `start` ("Quick fixed-scope build" or "Custom workflow / free audit"), plus `service`/`message` copies for older handlers. Empty means the form shows a "not connected" message. It now points at the n8n workflow "FlowGenius site contact form to email" (webhook `/webhook/flowgenius-contact`, only accepts browser requests from flowgenius.tech), which emails each request through the Gmail credential in n8n. To change who receives the mail, edit the "Email jahid" node's To address in n8n; if mail stops, reconnect the Gmail credential there.
 - `BOOK_URL`: booking link (Calendly, Cal.com) used by the "Book a call" buttons.
 
 ## Payments (Stripe Payment Links)
